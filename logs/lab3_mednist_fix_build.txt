@@ -1,0 +1,148 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 29B 0.0s
+#1 transferring dockerfile: 158B 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0
+#2 DONE 0.3s
+
+#3 [internal] load .dockerignore
+#3 transferring context:
+#3 transferring context: 2B done
+#3 DONE 0.1s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 resolve docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2 0.0s done
+#4 DONE 1.3s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:32f112e3802cadcab3543160f4d2aa607b3cc1c62140d57b4f5441384f40e927
+#4 extracting sha256:32f112e3802cadcab3543160f4d2aa607b3cc1c62140d57b4f5441384f40e927 1.9s done
+#4 DONE 3.2s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:9c9b39ad83d512d5af47e9c22f4458cb586f05ea478656a372c5e739cb7280e5
+#4 extracting sha256:9c9b39ad83d512d5af47e9c22f4458cb586f05ea478656a372c5e739cb7280e5 0.3s done
+#4 DONE 3.5s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:0acb0bb33f9956b78fbfc026a81d9f3fbcf52f6c3c51ed7ff503b2f5db52d651
+#4 extracting sha256:0acb0bb33f9956b78fbfc026a81d9f3fbcf52f6c3c51ed7ff503b2f5db52d651 4.1s done
+#4 DONE 7.6s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:ddc61996788ff6833bbe82138d6fc5000e848953b90df5055cbae21479218914 0.1s done
+#4 extracting sha256:13e8f87efde86df96bfe73da211eb196d0416702b69d92947ec617138e6db64b 0.1s done
+#4 DONE 7.8s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:1ba07b1309cf3cbf6f4649e357d9a21e94039b6100973ef20599eb4a11a8b338
+#4 extracting sha256:1ba07b1309cf3cbf6f4649e357d9a21e94039b6100973ef20599eb4a11a8b338 17.1s done
+#4 DONE 24.9s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:84fef9f1ca4f21e9c7411db3c57fe91a1f401d7051d87a3bfed97ff70a2cf72c 0.1s done
+#4 extracting sha256:492db7b3e492442f7a1ad30fea534f61ad89da451c675ccab2488e41034d0886 0.1s done
+#4 DONE 25.0s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:932162d4fcf6e1094ee1544e8fde0ae2a02b2c4e9545f64f373ce3a4479189e6 0.1s done
+#4 extracting sha256:ec009f4312480da38db864f4d8948eb7c8e62e3c02854b6df01a81a268a6dec7 0.1s done
+#4 DONE 25.3s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:2eadea9a8431b19c344e67ac811c9afc30a5f8b34bd95489497f7b2386f93318 0.1s done
+#4 extracting sha256:0ec816459e37da75b9c0d883f91f1b32982ac2030f8a8dab9715cc9a7298b640
+#4 extracting sha256:0ec816459e37da75b9c0d883f91f1b32982ac2030f8a8dab9715cc9a7298b640 0.5s done
+#4 DONE 25.8s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:8d78395f268452ea3d2237607585a22d5490d99b55a01b6437ab17474e777925
+#4 extracting sha256:8d78395f268452ea3d2237607585a22d5490d99b55a01b6437ab17474e777925 1.0s done
+#4 DONE 26.8s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:e1262d58414989e3e923a46808d69de57f4a1d7871c7cfc125fd7d06ff9dbe05 0.1s done
+#4 extracting sha256:06ff64b4d51b4d90d163d8bef735e200460d8f6fdf09fca49e34a4d515c01447 0.1s done
+#4 extracting sha256:a5b26c4de928194ae4579ff5c840df23f6f7b876f9e344c9e703dc98da1555c8
+#4 extracting sha256:a5b26c4de928194ae4579ff5c840df23f6f7b876f9e344c9e703dc98da1555c8 0.1s done
+#4 extracting sha256:5b8382c18ac778e800e544e80525a6bc84789a1333cd6c50ae1e2e39065caf66 0.1s done
+#4 DONE 27.1s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.1s done
+#4 extracting sha256:62fcdbaea0dfe80ea66a29bf131a70264bcc5dcdcee59e51b345737d99891827 0.1s done
+#4 DONE 27.3s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:bc01d67dafe141d6667389a2257a6e538e3f13099188ef3db631a162c9389208 0.1s done
+#4 extracting sha256:d2580be559f1d8932e2c7707f564d3f58af815124ed0e22bcbbc9ce5112bdeb3 0.1s done
+#4 DONE 27.4s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 0.1s done
+#4 extracting sha256:baac4faea78d57faea7cb7896b18bb6d142617ec5df950fd7d1a9fad3963ac3c 0.1s done
+#4 DONE 27.5s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:a5c15e03e943c312467389cc75f00e43d87ba4d4ce9737238e93f8d5c5e27df0
+#4 extracting sha256:a5c15e03e943c312467389cc75f00e43d87ba4d4ce9737238e93f8d5c5e27df0 0.4s done
+#4 DONE 27.9s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:9e0d4521de99bd87766229bc149f827f141e31f0d18655049d1dcadd5d126389
+#4 extracting sha256:9e0d4521de99bd87766229bc149f827f141e31f0d18655049d1dcadd5d126389 13.3s done
+#4 DONE 41.2s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:42872a81566efb7281afd8eb2c5d767de041388c5fafc37a1b492124738bb925
+#4 extracting sha256:42872a81566efb7281afd8eb2c5d767de041388c5fafc37a1b492124738bb925 5.9s done
+#4 DONE 47.1s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:9b3ee6b5882021ea64dd387eba9c6ec5368f697c79ec0fd798732ce4f97cb598
+#4 extracting sha256:9b3ee6b5882021ea64dd387eba9c6ec5368f697c79ec0fd798732ce4f97cb598 0.2s done
+#4 DONE 47.3s
+
+#4 [1/2] FROM docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.0@sha256:24dd24e3f9640cfeea0a197be9ec183c8b6b61576011108d905b41c9347274c2
+#4 extracting sha256:27197ab4d6372febc55c10e0fbeeb3b2629df68bb17cdbae9ab920f78afa5e0e 0.0s done
+#4 extracting sha256:d98556c9ea7c51feb813b06d5cae60eab4edec48b8c8d1a96afc04f50ff1a972 0.0s done
+#4 extracting sha256:682c388ca76eeb15651397a6b7d0308a1a07c7f4ec2284bb7e6e2dfa7470da6a 0.0s done
+#4 extracting sha256:43694021bbf23617e5abe1e0fb281f89477c8d109b020d2bd3dec525853846dd 0.0s done
+#4 DONE 47.4s
+
+#5 [2/2] RUN python3 -m pip install --no-cache-dir --user "holoscan-cu12<4"
+#5 1.945 Collecting holoscan-cu12<4
+#5 2.157   Downloading holoscan_cu12-3.11.0-cp312-cp312-manylinux_2_35_x86_64.whl.metadata (6.8 kB)
+#5 2.161 Requirement already satisfied: cloudpickle<4.0,>=3.0 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (3.1.3)
+#5 2.162 Requirement already satisfied: cupy-cuda12x<14.0,>=12.2 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (13.6.0)
+#5 2.163 Requirement already satisfied: numpy<3.0,>=1.0.4 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (2.5.5)
+#5 2.163 Requirement already satisfied: pillow>=11.2 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (13.0.0)
+#5 2.164 Requirement already satisfied: pip>22.0.2 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (26.3)
+#5 2.164 Requirement already satisfied: wheel-axle-runtime<1.0 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12<4) (0.0.13)
+#5 2.166 Requirement already satisfied: fastrlock>=0.5 in /home/holoscan/.local/lib/python3.12/site-packages (from cupy-cuda12x<14.0,>=12.2->holoscan-cu12<4) (0.8.4)
+#5 2.171 Requirement already satisfied: filelock in /home/holoscan/.local/lib/python3.12/site-packages (from wheel-axle-runtime<1.0->holoscan-cu12<4) (4.3.3)
+#5 2.212 Downloading holoscan_cu12-3.11.0-cp312-cp312-manylinux_2_35_x86_64.whl (36.4 MB)
+#5 4.334    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 36.4/36.4 MB 17.9 MB/s  0:00:02
+#5 4.514 Installing collected packages: holoscan-cu12
+#5 4.514   Attempting uninstall: holoscan-cu12
+#5 4.517     Found existing installation: holoscan-cu12 4.6.0
+#5 4.532     Uninstalling holoscan-cu12-4.6.0:
+#5 4.925       Successfully uninstalled holoscan-cu12-4.6.0
+#5 5.873 Successfully installed holoscan-cu12-3.11.0
+#5 DONE 7.0s
+
+#6 exporting to image
+#6 exporting layers
+#6 exporting layers 4.2s done
+#6 exporting manifest sha256:3c396592c6b6eda9b9590ca05af0be2acc7451acb1453dd0880cfa108f3f8f9c 0.1s done
+#6 exporting config sha256:f3cd90dfd77bb7e2af561c0840f0decbc47057aa0c952b7e26fd588d69df9d8e 0.1s done
+#6 exporting attestation manifest sha256:8fdac0822ae66c8e713ba8a9b5f45b4f0c33c68361160d221da7bca861a20bf3 0.1s done
+#6 exporting manifest list sha256:23b1a9de6b74487ca9061fcca571efed2e0597f6ae758452bfdc932f00185cfc
+#6 exporting manifest list sha256:23b1a9de6b74487ca9061fcca571efed2e0597f6ae758452bfdc932f00185cfc 0.1s done
+#6 naming to docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.1 0.0s done
+#6 unpacking to docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.1
+#6 unpacking to docker.io/library/mednist_app-x64-workstation-dgpu-linux-amd64:1.1 0.6s done
+#6 DONE 5.2s

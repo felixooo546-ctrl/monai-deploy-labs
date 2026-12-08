@@ -1,0 +1,653 @@
+[2026-12-08 14:34:57,633] [INFO] (common) - Downloading CLI manifest file from https://raw.githubusercontent.com/nvidia-holoscan/holoscan-cli/refs/heads/main/releases/4.2.0/artifacts.json...
+[2026-12-08 14:34:58,117] [DEBUG] (common) - Validating CLI manifest file...
+[2026-12-08 14:34:58,118] [INFO] (packager.parameters) - Application: /home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app
+[2026-12-08 14:34:58,118] [INFO] (packager.parameters) - Detected application type: Python Module
+[2026-12-08 14:34:58,118] [INFO] (packager) - Reading application configuration from /home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml...
+[2026-12-08 14:34:58,121] [INFO] (packager) - Generating app.json...
+[2026-12-08 14:34:58,121] [INFO] (packager) - Generating pkg.json...
+[2026-12-08 14:34:58,238] [DEBUG] (common) - 
+=============== Begin app.json ===============
+{
+    "apiVersion": "1.0.0",
+    "command": "[\"python3\", \"/opt/holoscan/app\"]",
+    "environment": {
+        "HOLOSCAN_APPLICATION": "/opt/holoscan/app",
+        "HOLOSCAN_INPUT_PATH": "input/",
+        "HOLOSCAN_OUTPUT_PATH": "output/",
+        "HOLOSCAN_WORKDIR": "/var/holoscan",
+        "HOLOSCAN_MODEL_PATH": "/opt/holoscan/models",
+        "HOLOSCAN_CONFIG_PATH": "/var/holoscan/app.yaml",
+        "HOLOSCAN_APP_MANIFEST_PATH": "/etc/holoscan/app.json",
+        "HOLOSCAN_PKG_MANIFEST_PATH": "/etc/holoscan/pkg.json",
+        "HOLOSCAN_DOCS_PATH": "/opt/holoscan/docs",
+        "HOLOSCAN_LOGS_PATH": "/var/holoscan/logs"
+    },
+    "input": {
+        "path": "input/",
+        "formats": null
+    },
+    "liveness": null,
+    "output": {
+        "path": "output/",
+        "formats": null
+    },
+    "readiness": null,
+    "sdk": "monai-deploy",
+    "sdkVersion": "3.5.0",
+    "timeout": 0,
+    "version": 1.0,
+    "workingDirectory": "/var/holoscan"
+}
+================ End app.json ================
+                 
+[2026-12-08 14:34:58,238] [DEBUG] (common) - 
+=============== Begin pkg.json ===============
+{
+    "apiVersion": "1.0.0",
+    "applicationRoot": "/opt/holoscan/app",
+    "modelRoot": "/opt/holoscan/models",
+    "models": {},
+    "resources": {
+        "cpu": 1,
+        "gpu": 1,
+        "memory": "1Gi",
+        "gpuMemory": "1Gi"
+    },
+    "version": 1.0,
+    "platformConfig": "dgpu"
+}
+================ End pkg.json ================
+                 
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) - ================ Begin requirements.txt ================
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) -   scikit-image
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) -   setuptools>=59.5.0 # for pkg_resources
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) -   nvidia-cuda-runtime-cu12
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) -   
+[2026-12-08 14:34:58,271] [DEBUG] (packager.builder) - ================ End requirements.txt ==================
+[2026-12-08 14:34:58,272] [DEBUG] (packager.builder) - 
+========== Begin Build Parameters ==========
+{'add_hosts': None,
+ 'additional_lib_paths': '',
+ 'app_config_file_path': PosixPath('/home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app/app.yaml'),
+ 'app_dir': PosixPath('/opt/holoscan/app'),
+ 'app_json': '/etc/holoscan/app.json',
+ 'application': PosixPath('/home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app'),
+ 'application_directory': PosixPath('/home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app'),
+ 'application_type': 'PythonModule',
+ 'build_cache': PosixPath('/home/felix/.holoscan_build_cache'),
+ 'cmake_args': '',
+ 'command': '["python3", "/opt/holoscan/app"]',
+ 'command_filename': 'simple_imaging_app',
+ 'config_file_path': PosixPath('/var/holoscan/app.yaml'),
+ 'docs_dir': PosixPath('/opt/holoscan/docs'),
+ 'full_input_path': PosixPath('/var/holoscan/input'),
+ 'full_output_path': PosixPath('/var/holoscan/output'),
+ 'gid': 1000,
+ 'holoscan_sdk_version': '3.11.0',
+ 'includes': [],
+ 'input_data': None,
+ 'input_dir': 'input/',
+ 'lib_dir': PosixPath('/opt/holoscan/lib'),
+ 'logs_dir': PosixPath('/var/holoscan/logs'),
+ 'models_dir': PosixPath('/opt/holoscan/models'),
+ 'monai_deploy_app_sdk_version': '3.5.0',
+ 'no_cache': False,
+ 'output_dir': 'output/',
+ 'pip_packages': None,
+ 'pkg_json': '/etc/holoscan/pkg.json',
+ 'requirements_file_path': PosixPath('/home/felix/monai-deploy-app-sdk/examples/apps/simple_imaging_app/requirements.txt'),
+ 'sdk': <SdkType.MonaiDeploy: 'monai-deploy'>,
+ 'sdk_type': 'monai-deploy',
+ 'tarball_output': None,
+ 'timeout': 0,
+ 'title': 'MONAI Deploy App Package - Simple Imaging App',
+ 'uid': 1000,
+ 'username': 'holoscan',
+ 'version': 1.0,
+ 'working_dir': PosixPath('/var/holoscan')}
+=========== End Build Parameters ===========
+
+[2026-12-08 14:34:58,272] [DEBUG] (packager.builder) - 
+========== Begin Platform Parameters ==========
+{'base_image': 'nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04',
+ 'build_image': None,
+ 'cuda_deb_arch': 'x86_64',
+ 'cuda_version': 13,
+ 'custom_base_image': False,
+ 'custom_holoscan_sdk': False,
+ 'custom_monai_deploy_sdk': False,
+ 'gpu_type': 'dgpu',
+ 'holoscan_deb_arch': 'amd64',
+ 'holoscan_sdk_file': '3.11.0',
+ 'holoscan_sdk_filename': '3.11.0',
+ 'monai_deploy_sdk_file': None,
+ 'monai_deploy_sdk_filename': None,
+ 'tag': 'simple_app:1.1',
+ 'target_arch': 'x86_64'}
+=========== End Platform Parameters ===========
+
+[2026-12-08 14:34:58,300] [DEBUG] (packager.builder) - 
+========== Begin Dockerfile ==========
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+ARG GPU_TYPE=dgpu
+ARG LIBTORCH_VERSION_ARM64="2.9.0.dev20250828+cu130"
+ARG LIBTORCH_VERSION_AMD64="2.9.0.dev20250829+cu130"
+ARG LIBTORCH_VISION_VERSION="0.24.0.dev20250829"
+
+
+
+
+FROM nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04 AS base
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --no-install-suggests \
+        curl \
+        jq \
+    && rm -rf /var/lib/apt/lists/*
+
+
+FROM base AS release
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TERM=xterm-256color
+
+ARG GPU_TYPE
+ARG UNAME
+ARG UID
+ARG GID
+ARG LIBTORCH_VERSION_ARM64
+ARG LIBTORCH_VERSION_AMD64
+ARG LIBTORCH_VISION_VERSION
+
+RUN mkdir -p /etc/holoscan/ \
+        && mkdir -p /opt/holoscan/ \
+        && mkdir -p /var/holoscan \
+        && mkdir -p /opt/holoscan/app \
+        && mkdir -p /var/holoscan/input \
+        && mkdir -p /var/holoscan/output
+
+LABEL base="nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04"
+LABEL tag="simple_app:1.1"
+LABEL org.opencontainers.image.title="MONAI Deploy App Package - Simple Imaging App"
+LABEL org.opencontainers.image.version="1.0"
+LABEL org.nvidia.holoscan="3.11.0"
+
+LABEL org.monai.deploy.app-sdk="3.5.0"
+
+ENV HOLOSCAN_INPUT_PATH=/var/holoscan/input
+ENV HOLOSCAN_OUTPUT_PATH=/var/holoscan/output
+ENV HOLOSCAN_WORKDIR=/var/holoscan
+ENV HOLOSCAN_APPLICATION=/opt/holoscan/app
+ENV HOLOSCAN_TIMEOUT=0
+ENV HOLOSCAN_MODEL_PATH=/opt/holoscan/models
+ENV HOLOSCAN_DOCS_PATH=/opt/holoscan/docs
+ENV HOLOSCAN_CONFIG_PATH=/var/holoscan/app.yaml
+ENV HOLOSCAN_APP_MANIFEST_PATH=/etc/holoscan/app.json
+ENV HOLOSCAN_PKG_MANIFEST_PATH=/etc/holoscan/pkg.json
+ENV HOLOSCAN_LOGS_PATH=/var/holoscan/logs
+ENV HOLOSCAN_VERSION=3.11.0
+
+# Update NV GPG repo key
+# https://developer.nvidia.com/blog/updating-the-cuda-linux-gpg-repository-key/
+RUN rm -f /etc/apt/sources.list.d/cuda*.list \
+    && curl -OL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb \
+    && dpkg -i cuda-keyring_1.1-1_all.deb \
+    && rm -f cuda-keyring_1.1-1_all.deb \
+    && apt-get update
+
+
+
+
+
+
+
+
+# If torch is installed, we can skip installing Python
+ENV PYTHON_VERSION=3.12.3-*
+ENV PYTHON_PIP_VERSION=24.0+dfsg-*
+
+RUN apt update \
+    && apt-get install -y --no-install-recommends --no-install-suggests \
+        python3-minimal=${PYTHON_VERSION} \
+        libpython3-stdlib=${PYTHON_VERSION} \
+        python3=${PYTHON_VERSION} \
+        python3-venv=${PYTHON_VERSION} \
+        python3-pip=${PYTHON_PIP_VERSION} \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
+
+
+
+RUN if id "ubuntu" >/dev/null 2>&1; then touch /var/mail/ubuntu && chown ubuntu /var/mail/ubuntu && userdel -r ubuntu; fi
+RUN groupadd -f -g $GID $UNAME
+RUN useradd -rm -d /home/$UNAME -s /bin/bash -g $GID -G sudo -u $UID $UNAME
+RUN chown -R holoscan /var/holoscan && \
+    chown -R holoscan /var/holoscan/input && \
+    chown -R holoscan /var/holoscan/output
+
+# Set the working directory
+WORKDIR /var/holoscan
+
+# Copy HAP/MAP tool script
+COPY ./tools /var/holoscan/tools
+RUN chmod +x /var/holoscan/tools
+
+# Remove EXTERNALLY-MANAGED directory
+RUN rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+
+# Set the working directory
+WORKDIR /var/holoscan
+
+USER $UNAME
+
+ENV PATH=/home/${UNAME}/.local/bin:/opt/nvidia/holoscan/bin:$PATH
+ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/${UNAME}/.local/lib/python3.12/site-packages/holoscan/lib
+
+COPY ./pip/requirements.txt /tmp/requirements.txt
+
+RUN pip install --upgrade pip
+RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+
+
+# Install MONAI Deploy App SDK
+
+# Install MONAI Deploy from PyPI org
+RUN pip install monai-deploy-app-sdk==3.5.0
+
+
+
+
+COPY ./map/app.json /etc/holoscan/app.json
+COPY ./app.config /var/holoscan/app.yaml
+COPY ./map/pkg.json /etc/holoscan/pkg.json
+
+COPY ./app /opt/holoscan/app
+
+
+
+ENTRYPOINT ["/var/holoscan/tools"]
+=========== End Dockerfile ===========
+
+[2026-12-08 14:34:58,300] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx ls --format '{{json . }}'
+[2026-12-08 14:35:00,665] [INFO] (common) - Using existing Docker BuildKit builder `holoscan_app_builder`
+[2026-12-08 14:35:00,665] [DEBUG] (packager.builder) - Building Holoscan Application Package: tag=simple_app-x64-workstation-dgpu-linux-amd64:1.1
+[2026-12-08 14:35:00,665] [INFO] (packager.builder) - 
+===============================================================================
+Building image for:                 x64-workstation
+    Architecture:                   linux/amd64
+    Base Image:                     nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04
+    Build Image:                    N/A
+    CUDA Version:                   13
+    Cache:                          Enabled
+    Configuration:                  dgpu
+    Holoscan SDK Package:           3.11.0
+    MONAI Deploy App SDK Package:   N/A
+    gRPC Health Probe:              N/A
+    SDK Version:                    3.11.0
+    SDK:                            monai-deploy
+    Tag:                            simple_app-x64-workstation-dgpu-linux-amd64:1.1
+    Included features/dependencies: N/A
+    
+[2026-12-08 14:35:00,665] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx inspect holoscan_app_builder
+[2026-12-08 14:35:00,941] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx ls --format '{{json . }}'
+[2026-12-08 14:35:01,335] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx build --progress plain --build-arg UID=1000 --build-arg GID=1000 --build-arg UNAME=holoscan --build-arg GPU_TYPE=dgpu --builder holoscan_app_builder --pull --load --file /tmp/holoscan_tmp_n8tv5w_/Dockerfile --cache-from type=local,src=/home/felix/.holoscan_build_cache --cache-from type=registry,ref=nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04 --cache-to type=local,dest=/home/felix/.holoscan_build_cache --platform linux/amd64 --tag simple_app-x64-workstation-dgpu-linux-amd64:1.1 /tmp/holoscan_tmp_n8tv5w_
+#0 building with "holoscan_app_builder" instance using docker-container driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.48kB 0.0s done
+#1 DONE 0.1s
+
+#2 [internal] load metadata for nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04
+#2 DONE 2.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 1.80kB done
+#3 DONE 0.1s
+
+#4 [internal] load build context
+#4 DONE 0.0s
+
+#5 importing cache manifest from local:14000062269406170431
+#5 inferred cache manifest type: application/vnd.oci.image.manifest.v1+json done
+#5 DONE 0.0s
+
+#6 importing cache manifest from nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04
+#6 inferred cache manifest type: application/vnd.docker.distribution.manifest.list.v2+json done
+#6 DONE 1.4s
+
+#7 [base 1/2] FROM nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04@sha256:95318efecfd68ab3d109da5277863257b06137c84f34a87f38de970d5cd035d3
+#7 resolve nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04@sha256:95318efecfd68ab3d109da5277863257b06137c84f34a87f38de970d5cd035d3
+#7 resolve nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04@sha256:95318efecfd68ab3d109da5277863257b06137c84f34a87f38de970d5cd035d3 0.1s done
+#7 DONE 0.1s
+
+#4 [internal] load build context
+#4 transferring context: 192.48kB 0.0s done
+#4 DONE 0.2s
+
+#8 [release  2/20] RUN rm -f /etc/apt/sources.list.d/cuda*.list     && curl -OL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb     && dpkg -i cuda-keyring_1.1-1_all.deb     && rm -f cuda-keyring_1.1-1_all.deb     && apt-get update
+#8 CACHED
+
+#9 [release  4/20] RUN if id "ubuntu" >/dev/null 2>&1; then touch /var/mail/ubuntu && chown ubuntu /var/mail/ubuntu && userdel -r ubuntu; fi
+#9 CACHED
+
+#10 [release  8/20] WORKDIR /var/holoscan
+#10 CACHED
+
+#11 [release 11/20] RUN rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+#11 CACHED
+
+#12 [release  7/20] RUN chown -R holoscan /var/holoscan &&     chown -R holoscan /var/holoscan/input &&     chown -R holoscan /var/holoscan/output
+#12 CACHED
+
+#13 [release  3/20] RUN apt update     && apt-get install -y --no-install-recommends --no-install-suggests         python3-minimal=3.12.3-*         libpython3-stdlib=3.12.3-*         python3=3.12.3-*         python3-venv=3.12.3-*         python3-pip=24.0+dfsg-*     && rm -rf /var/lib/apt/lists/*
+#13 CACHED
+
+#14 [base 2/2] RUN apt-get update     && apt-get install -y --no-install-recommends --no-install-suggests         curl         jq     && rm -rf /var/lib/apt/lists/*
+#14 CACHED
+
+#15 [release  1/20] RUN mkdir -p /etc/holoscan/         && mkdir -p /opt/holoscan/         && mkdir -p /var/holoscan         && mkdir -p /opt/holoscan/app         && mkdir -p /var/holoscan/input         && mkdir -p /var/holoscan/output
+#15 CACHED
+
+#16 [release  6/20] RUN useradd -rm -d /home/holoscan -s /bin/bash -g 1000 -G sudo -u 1000 holoscan
+#16 CACHED
+
+#17 [release  5/20] RUN groupadd -f -g 1000 holoscan
+#17 CACHED
+
+#18 [release 10/20] RUN chmod +x /var/holoscan/tools
+#18 CACHED
+
+#19 [release  9/20] COPY ./tools /var/holoscan/tools
+#19 CACHED
+
+#20 [release 12/20] WORKDIR /var/holoscan
+#20 CACHED
+
+#21 [release 13/20] COPY ./pip/requirements.txt /tmp/requirements.txt
+#21 DONE 0.1s
+
+#22 [release 14/20] RUN pip install --upgrade pip
+#22 2.127 Defaulting to user installation because normal site-packages is not writeable
+#22 2.271 Requirement already satisfied: pip in /usr/lib/python3/dist-packages (24.0)
+#22 2.590 Collecting pip
+#22 2.810   Downloading pip-26.3-py3-none-any.whl.metadata (4.6 kB)
+#22 2.880 Downloading pip-26.3-py3-none-any.whl (2.0 MB)
+#22 3.200    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 6.6 MB/s eta 0:00:00
+#22 3.227 Installing collected packages: pip
+#22 4.804 Successfully installed pip-26.3
+#22 DONE 5.0s
+
+#23 [release 15/20] RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+#23 1.154 Collecting scikit-image (from -r /tmp/requirements.txt (line 1))
+#23 1.304   Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (15 kB)
+#23 1.320 Requirement already satisfied: setuptools>=59.5.0 in /usr/lib/python3/dist-packages (from -r /tmp/requirements.txt (line 2)) (68.1.2)
+#23 1.357 Collecting nvidia-cuda-runtime-cu12 (from -r /tmp/requirements.txt (line 3))
+#23 1.391   Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+#23 1.683 Collecting numpy>=1.24 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 1.717   Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#23 1.864 Collecting scipy>=1.11.4 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 1.898   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#23 1.988 Collecting networkx>=3.0 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.022   Downloading networkx-3.7-py3-none-any.whl.metadata (6.7 kB)
+#23 2.245 Collecting pillow>=10.1 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.281   Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+#23 2.327 Collecting imageio!=2.35.0,>=2.33 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.361   Downloading imageio-2.38.2-py3-none-any.whl.metadata (9.7 kB)
+#23 2.420 Collecting tifffile>=2022.8.12 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.455   Downloading tifffile-2026.11.26-py3-none-any.whl.metadata (32 kB)
+#23 2.513 Collecting packaging>=21 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.547   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+#23 2.585 Collecting lazy-loader>=0.4 (from scikit-image->-r /tmp/requirements.txt (line 1))
+#23 2.619   Downloading lazy_loader-0.6-py3-none-any.whl.metadata (6.0 kB)
+#23 2.669 Downloading scikit_image-0.26.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (13.6 MB)
+#23 3.409    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.6/13.6 MB 20.6 MB/s  0:00:00
+#23 3.443 Downloading nvidia_cuda_runtime_cu12-12.9.79-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.5 MB)
+#23 3.654    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 16.7 MB/s  0:00:00
+#23 3.693 Downloading imageio-2.38.2-py3-none-any.whl (328 kB)
+#23 3.739 Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+#23 3.773 Downloading networkx-3.7-py3-none-any.whl (2.1 MB)
+#23 3.891    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 20.5 MB/s  0:00:00
+#23 3.924 Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (15.7 MB)
+#23 4.705    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.7/15.7 MB 20.3 MB/s  0:00:00
+#23 4.738 Downloading packaging-26.4-py3-none-any.whl (140 kB)
+#23 4.781 Downloading pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+#23 5.116    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 21.5 MB/s  0:00:00
+#23 5.149 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#23 7.356    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 16.1 MB/s  0:00:02
+#23 7.390 Downloading tifffile-2026.11.26-py3-none-any.whl (281 kB)
+#23 8.064 Installing collected packages: pillow, packaging, nvidia-cuda-runtime-cu12, numpy, networkx, tifffile, scipy, lazy-loader, imageio, scikit-image
+#23 22.85 
+#23 22.85 Successfully installed imageio-2.38.2 lazy-loader-0.6 networkx-3.7 numpy-2.5.5 nvidia-cuda-runtime-cu12-12.9.79 packaging-26.4 pillow-13.0.0 scikit-image-0.26.0 scipy-1.18.1 tifffile-2026.11.26
+#23 DONE 23.4s
+
+#24 [release 16/20] RUN pip install monai-deploy-app-sdk==3.5.0
+#24 0.618 Defaulting to user installation because normal site-packages is not writeable
+#24 1.028 Collecting monai-deploy-app-sdk==3.5.0
+#24 1.170   Downloading monai_deploy_app_sdk-3.5.0-py3-none-any.whl.metadata (8.2 kB)
+#24 1.197 Requirement already satisfied: numpy>=1.21.6 in /home/holoscan/.local/lib/python3.12/site-packages (from monai-deploy-app-sdk==3.5.0) (2.5.5)
+#24 1.460 Collecting holoscan-cu12 (from monai-deploy-app-sdk==3.5.0)
+#24 1.491   Downloading holoscan_cu12-4.6.0-cp312-cp312-manylinux_2_35_x86_64.whl.metadata (6.8 kB)
+#24 1.860 Collecting holoscan-cli (from monai-deploy-app-sdk==3.5.0)
+#24 1.892   Downloading holoscan_cli-5.1.0-py3-none-any.whl.metadata (11 kB)
+#24 1.974 Collecting colorama>=0.4.1 (from monai-deploy-app-sdk==3.5.0)
+#24 2.003   Downloading colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+#24 2.353 Collecting tritonclient>=2.53.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 2.386   Downloading tritonclient-2.75.0-py3-none-any.whl.metadata (3.1 kB)
+#24 2.478 Collecting typeguard>=3.0.0 (from monai-deploy-app-sdk==3.5.0)
+#24 2.508   Downloading typeguard-4.7.0-py3-none-any.whl.metadata (3.8 kB)
+#24 2.623 Collecting ml-dtypes<=0.5.4 (from tritonclient>=2.53.0->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 2.654   Downloading ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (8.9 kB)
+#24 2.868 Collecting python-rapidjson>=0.9.1 (from tritonclient>=2.53.0->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 2.898   Downloading python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (27 kB)
+#24 3.009 Collecting urllib3>=2.0.7 (from tritonclient>=2.53.0->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 3.040   Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#24 3.822 Collecting aiohttp<4.0.0,>=3.8.1 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 3.854   Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+#24 3.940 Collecting cuda-python (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 3.970   Downloading cuda_python-13.5.1-py3-none-any.whl.metadata (6.8 kB)
+#24 4.202 Collecting geventhttpclient>=2.3.3 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 4.232   Downloading geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (12 kB)
+#24 4.436 Collecting greenlet<3.4.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 4.468   Downloading greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.7 kB)
+#24 5.078 Collecting grpcio>=1.81.1 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 5.108   Downloading grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+#24 5.144 Requirement already satisfied: packaging>=14.1 in /home/holoscan/.local/lib/python3.12/site-packages (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0) (26.4)
+#24 5.423 Collecting perf-analyzer (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 5.457   Downloading perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl.metadata (6.4 kB)
+#24 5.667 Collecting protobuf<7.0,>=6.30.0 (from tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 5.696   Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+#24 5.770 Collecting aiohappyeyeballs>=2.5.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 5.799   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#24 5.872 Collecting aiosignal>=1.4.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 5.901   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#24 5.975 Collecting attrs>=17.3.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 6.006   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#24 6.125 Collecting frozenlist>=1.1.1 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 6.154   Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#24 6.479 Collecting multidict<8.0,>=4.5 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 6.510   Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+#24 6.678 Collecting propcache>=0.2.0 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 6.708   Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+#24 6.795 Collecting typing_extensions>=4.4 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 6.824   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#24 7.145 Collecting yarl<2.0,>=1.25.1 (from aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.175   Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+#24 7.302 Collecting idna>=2.0 (from yarl<2.0,>=1.25.1->aiohttp<4.0.0,>=3.8.1->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.334   Downloading idna-3.21-py3-none-any.whl.metadata (7.2 kB)
+#24 7.550 Collecting gevent>=25.9 (from geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.582   Downloading gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl.metadata (14 kB)
+#24 7.673 Collecting certifi (from geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.701   Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#24 7.793 Collecting brotli (from geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.823   Downloading brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.1 kB)
+#24 7.893 Collecting zope.event (from gevent>=25.9->geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 7.923   Downloading zope_event-6.2-py3-none-any.whl.metadata (5.4 kB)
+#24 8.101 Collecting zope.interface (from gevent>=25.9->geventhttpclient>=2.3.3->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 8.130   Downloading zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (48 kB)
+#24 8.240 Collecting cuda-bindings~=13.5.1 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 8.271   Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+#24 8.380 Collecting cuda-core~=1.3.0 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 8.411   Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+#24 8.490 Collecting cuda-pathfinder~=1.1 (from cuda-python->tritonclient[all]>=2.53.0->monai-deploy-app-sdk==3.5.0)
+#24 8.520   Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+#24 8.592 Collecting cloudpickle<4.0,>=3.0 (from holoscan-cu12->monai-deploy-app-sdk==3.5.0)
+#24 8.621   Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+#24 8.702 Collecting cupy-cuda12x<14.0,>=12.2 (from holoscan-cu12->monai-deploy-app-sdk==3.5.0)
+#24 8.733   Downloading cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl.metadata (2.4 kB)
+#24 8.757 Requirement already satisfied: pillow>=11.2 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12->monai-deploy-app-sdk==3.5.0) (13.0.0)
+#24 8.758 Requirement already satisfied: pip>22.0.2 in /home/holoscan/.local/lib/python3.12/site-packages (from holoscan-cu12->monai-deploy-app-sdk==3.5.0) (26.3)
+#24 9.016 Collecting wheel-axle-runtime<1.0 (from holoscan-cu12->monai-deploy-app-sdk==3.5.0)
+#24 9.048   Downloading wheel_axle_runtime-0.0.13-py3-none-any.whl.metadata (10 kB)
+#24 9.418 Collecting fastrlock>=0.5 (from cupy-cuda12x<14.0,>=12.2->holoscan-cu12->monai-deploy-app-sdk==3.5.0)
+#24 9.448   Downloading fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (9.8 kB)
+#24 9.576 Collecting filelock (from wheel-axle-runtime<1.0->holoscan-cu12->monai-deploy-app-sdk==3.5.0)
+#24 9.607   Downloading filelock-4.3.3-py3-none-any.whl.metadata (2.3 kB)
+#24 9.684 Downloading monai_deploy_app_sdk-3.5.0-py3-none-any.whl (155 kB)
+#24 9.761 Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+#24 9.812 Downloading tritonclient-2.75.0-py3-none-any.whl (109 kB)
+#24 9.873 Downloading ml_dtypes-0.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (5.0 MB)
+#24 10.26    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 13.2 MB/s  0:00:00
+#24 10.29 Downloading python_rapidjson-1.26-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)
+#24 10.40    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 17.3 MB/s  0:00:00
+#24 10.42 Downloading aiohttp-3.14.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+#24 10.57    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 12.6 MB/s  0:00:00
+#24 10.60 Downloading greenlet-3.3.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (613 kB)
+#24 10.65    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 613.9/613.9 kB 10.2 MB/s  0:00:00
+#24 10.68 Downloading multidict-7.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (516 kB)
+#24 10.75 Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+#24 10.82 Downloading yarl-1.25.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+#24 10.87 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#24 10.92 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#24 11.00 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#24 11.07 Downloading frozenlist-1.8.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (242 kB)
+#24 11.13 Downloading geventhttpclient-2.6.2-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (164 kB)
+#24 11.19 Downloading gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl (2.2 MB)
+#24 11.33    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 16.9 MB/s  0:00:00
+#24 11.36 Downloading grpcio-1.86.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+#24 11.84    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 15.3 MB/s  0:00:00
+#24 11.87 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#24 11.93 Downloading idna-3.21-py3-none-any.whl (69 kB)
+#24 12.00 Downloading propcache-0.5.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (250 kB)
+#24 12.06 Downloading typeguard-4.7.0-py3-none-any.whl (38 kB)
+#24 12.12 Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+#24 12.18 Downloading brotli-1.2.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+#24 12.28    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 14.0 MB/s  0:00:00
+#24 12.31 Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+#24 12.36 Downloading cuda_python-13.5.1-py3-none-any.whl (7.6 kB)
+#24 12.41 Downloading cuda_bindings-13.5.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+#24 12.94    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 15.9 MB/s  0:00:00
+#24 12.97 Downloading cuda_core-1.3.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (7.2 MB)
+#24 13.47    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.2/7.2 MB 14.4 MB/s  0:00:00
+#24 13.50 Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+#24 13.55 Downloading holoscan_cli-5.1.0-py3-none-any.whl (300 kB)
+#24 13.62 Downloading holoscan_cu12-4.6.0-cp312-cp312-manylinux_2_35_x86_64.whl (41.2 MB)
+#24 16.49    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.2/41.2 MB 14.4 MB/s  0:00:02
+#24 16.52 Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+#24 16.64 Downloading cupy_cuda12x-13.6.0-cp312-cp312-manylinux2014_x86_64.whl (112.9 MB)
+#24 24.21    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 112.9/112.9 MB 14.9 MB/s  0:00:07
+#24 24.24 Downloading wheel_axle_runtime-0.0.13-py3-none-any.whl (16 kB)
+#24 24.36 Downloading fastrlock-0.8.4-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (63 kB)
+#24 24.43 Downloading filelock-4.3.3-py3-none-any.whl (245 kB)
+#24 24.51 Downloading perf_analyzer-2.61.0-py3-none-manylinux_2_39_x86_64.whl (9.7 MB)
+#24 25.04    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 18.2 MB/s  0:00:00
+#24 25.07 Downloading zope_event-6.2-py3-none-any.whl (6.5 kB)
+#24 25.12 Downloading zope_interface-8.7-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (284 kB)
+#24 26.00 Installing collected packages: fastrlock, brotli, zope.interface, zope.event, urllib3, typing_extensions, python-rapidjson, protobuf, propcache, perf-analyzer, multidict, ml-dtypes, idna, holoscan-cli, greenlet, frozenlist, filelock, cupy-cuda12x, cuda-pathfinder, colorama, cloudpickle, certifi, attrs, aiohappyeyeballs, yarl, wheel-axle-runtime, typeguard, tritonclient, grpcio, gevent, cuda-core, cuda-bindings, aiosignal, holoscan-cu12, geventhttpclient, cuda-python, aiohttp, monai-deploy-app-sdk
+#24 36.48 
+#24 36.49 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 attrs-26.1.0 brotli-1.2.1 certifi-2026.11.20 cloudpickle-3.1.3 colorama-0.4.6 cuda-bindings-13.5.1 cuda-core-1.3.1 cuda-pathfinder-1.9.1 cuda-python-13.5.1 cupy-cuda12x-13.6.0 fastrlock-0.8.4 filelock-4.3.3 frozenlist-1.8.0 gevent-26.9.0 geventhttpclient-2.6.2 greenlet-3.3.2 grpcio-1.86.0 holoscan-cli-5.1.0 holoscan-cu12-4.6.0 idna-3.21 ml-dtypes-0.5.4 monai-deploy-app-sdk-3.5.0 multidict-7.2.1 perf-analyzer-2.61.0 propcache-0.5.4 protobuf-6.33.6 python-rapidjson-1.26 tritonclient-2.75.0 typeguard-4.7.0 typing_extensions-4.16.0 urllib3-2.8.0 wheel-axle-runtime-0.0.13 yarl-1.25.1 zope.event-6.2 zope.interface-8.7
+#24 DONE 36.8s
+
+#25 [release 17/20] COPY ./map/app.json /etc/holoscan/app.json
+#25 DONE 0.3s
+
+#26 [release 18/20] COPY ./app.config /var/holoscan/app.yaml
+#26 DONE 0.2s
+
+#27 [release 19/20] COPY ./map/pkg.json /etc/holoscan/pkg.json
+#27 DONE 0.2s
+
+#28 [release 20/20] COPY ./app /opt/holoscan/app
+#28 DONE 0.2s
+
+#29 exporting to oci image format
+#29 exporting layers
+#29 exporting layers 29.3s done
+#29 exporting manifest sha256:afa5ed7f522fc1ae3bbbbf43463240df6b0cb35050985f269815ecdb3004768c 0.1s done
+#29 exporting config sha256:0828501eb7a6f4926f05c001d3655021ad7287ff01ae054978534298ed02ee37 0.1s done
+#29 sending tarball
+#29 ...
+
+#30 importing to docker
+#30 DONE 0.2s
+
+#29 exporting to oci image format
+#29 sending tarball 80.6s done
+#29 DONE 110.1s
+
+#31 exporting cache to client directory
+#31 preparing build cache for export 0.1s done
+#31 sending cache export
+#31 writing layer sha256:13e8f87efde86df96bfe73da211eb196d0416702b69d92947ec617138e6db64b 0.0s done
+#31 writing layer sha256:0acb0bb33f9956b78fbfc026a81d9f3fbcf52f6c3c51ed7ff503b2f5db52d651 0.0s done
+#31 writing layer sha256:0ec816459e37da75b9c0d883f91f1b32982ac2030f8a8dab9715cc9a7298b640 0.0s done
+#31 writing layer sha256:06ff64b4d51b4d90d163d8bef735e200460d8f6fdf09fca49e34a4d515c01447 0.0s done
+#31 writing layer sha256:1ba07b1309cf3cbf6f4649e357d9a21e94039b6100973ef20599eb4a11a8b338 done
+#31 writing layer sha256:2eadea9a8431b19c344e67ac811c9afc30a5f8b34bd95489497f7b2386f93318 done
+#31 writing layer sha256:32f112e3802cadcab3543160f4d2aa607b3cc1c62140d57b4f5441384f40e927 done
+#31 writing layer sha256:360974b143c02ecc63c8c285d9d1382908a596c61ad09be484527f255a2f1296
+#31 writing layer sha256:492db7b3e492442f7a1ad30fea534f61ad89da451c675ccab2488e41034d0886 done
+#31 writing layer sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1 done
+#31 writing layer sha256:5b8382c18ac778e800e544e80525a6bc84789a1333cd6c50ae1e2e39065caf66 done
+#31 writing layer sha256:62fcdbaea0dfe80ea66a29bf131a70264bcc5dcdcee59e51b345737d99891827 done
+#31 writing layer sha256:642a7b2e7ce5b7cb4a478b2befc1a789599d3736c4c4c0ac4b73200a158cc064
+#31 writing layer sha256:75d5ac01d31b5fb1bcd42378d6f24bbaf5ba64343595cfb51b93c472620a3df0
+#31 writing layer sha256:84fef9f1ca4f21e9c7411db3c57fe91a1f401d7051d87a3bfed97ff70a2cf72c done
+#31 writing layer sha256:8d78395f268452ea3d2237607585a22d5490d99b55a01b6437ab17474e777925 done
+#31 writing layer sha256:8e3b96f1c94563ecd9d8bba05a44062b580e2357e598b6026294bff433697d20
+#31 writing layer sha256:8e3b96f1c94563ecd9d8bba05a44062b580e2357e598b6026294bff433697d20 0.2s done
+#31 writing layer sha256:932162d4fcf6e1094ee1544e8fde0ae2a02b2c4e9545f64f373ce3a4479189e6
+#31 writing layer sha256:642a7b2e7ce5b7cb4a478b2befc1a789599d3736c4c4c0ac4b73200a158cc064 0.2s done
+#31 writing layer sha256:75d5ac01d31b5fb1bcd42378d6f24bbaf5ba64343595cfb51b93c472620a3df0 0.2s done
+#31 writing layer sha256:932162d4fcf6e1094ee1544e8fde0ae2a02b2c4e9545f64f373ce3a4479189e6 done
+#31 writing layer sha256:9c9b39ad83d512d5af47e9c22f4458cb586f05ea478656a372c5e739cb7280e5 done
+#31 writing layer sha256:a3fb136601edfbdeb57335dc3578e99ef19d37ec175552e516615eceeb3884ea
+#31 writing layer sha256:a5b26c4de928194ae4579ff5c840df23f6f7b876f9e344c9e703dc98da1555c8 done
+#31 writing layer sha256:bc01d67dafe141d6667389a2257a6e538e3f13099188ef3db631a162c9389208 0.0s done
+#31 writing layer sha256:bc340703117f2d9764279754128a2864772e99a5916be6e02286212e242f3e55
+#31 writing layer sha256:d2580be559f1d8932e2c7707f564d3f58af815124ed0e22bcbbc9ce5112bdeb3 done
+#31 writing layer sha256:ddc61996788ff6833bbe82138d6fc5000e848953b90df5055cbae21479218914 done
+#31 writing layer sha256:e1262d58414989e3e923a46808d69de57f4a1d7871c7cfc125fd7d06ff9dbe05 done
+#31 writing layer sha256:e92effcc00660a6066cf2b6e9a30c125a06692b29f32f8fff526ea6417d0085e 0.1s done
+#31 writing layer sha256:ec009f4312480da38db864f4d8948eb7c8e62e3c02854b6df01a81a268a6dec7
+#31 writing layer sha256:ec009f4312480da38db864f4d8948eb7c8e62e3c02854b6df01a81a268a6dec7 0.0s done
+#31 writing layer sha256:f13a6d523be92dd9c7cfd89b30076292d4c6baf26ca459bbb19b96e1be27e9fd
+#31 writing layer sha256:f13a6d523be92dd9c7cfd89b30076292d4c6baf26ca459bbb19b96e1be27e9fd 0.5s done
+#31 writing layer sha256:360974b143c02ecc63c8c285d9d1382908a596c61ad09be484527f255a2f1296 1.1s done
+#31 writing layer sha256:a3fb136601edfbdeb57335dc3578e99ef19d37ec175552e516615eceeb3884ea 3.6s done
+#31 writing layer sha256:bc340703117f2d9764279754128a2864772e99a5916be6e02286212e242f3e55 8.9s done
+#31 sending cache export 9.3s done
+#31 writing config sha256:3d0750ff6fe6810fb4896a0e7f7409fac720ab36992d62cd37d46f11c4037631 0.1s done
+#31 writing cache image manifest sha256:17bed3a35c3c8c84a5d5168737eb88123872c83fe0218a1cee2475bbebf78945 0.1s done
+#31 DONE 9.5s
+[2026-12-08 14:38:14,202] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect simple_app-x64-workstation-dgpu-linux-amd64:1.1
+[2026-12-08 14:38:14,506] [INFO] (packager) - Build Summary:
+
+Platform: x64-workstation/dgpu
+    Status:     Succeeded
+    Docker Tag: simple_app-x64-workstation-dgpu-linux-amd64:1.1
+    Tarball:    None

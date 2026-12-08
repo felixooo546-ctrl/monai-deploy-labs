@@ -1,0 +1,29 @@
+2026-12-08 06:43:41 [INFO] Launching application python3 /opt/holoscan/app ...
+/home/holoscan/.local/lib/python3.12/site-packages/holoscan/core/__init__.py:99: RuntimeWarning: Current stack size (8.0 MB) is below the recommended minimum (32.0 MB). This may cause segmentation faults or crashes. Consider increasing the stack size with 'ulimit -s 32768', or if using Docker, launch the container with '--ulimit stack=33554432'.
+  warnings.warn(
+[warning] [application.cpp:541] Current stack size limit (8388608 bytes / 8192 KB) is below the recommended minimum (33554432 bytes / 32768 KB). Consider increasing it with 'ulimit -s 32768'. For Docker, use '--ulimit stack=33554432'
+[info] [fragment.cpp:1135] Loading extensions from configs...
+[info] [gxf_executor.cpp:554] Creating context
+[2026-12-08 06:43:45,037] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['/opt/holoscan/app'])
+[2026-12-08 06:43:45,039] [INFO] (root) - AppContext object: AppContext(input_path=/var/holoscan/input, output_path=/var/holoscan/output, model_path=/opt/holoscan/models, workdir=/var/holoscan), triton_server_netloc=
+[2026-12-08 06:43:45,039] [INFO] (root) - sample_data_path: /var/holoscan/input
+[warning] [gxf_cuda.cpp:33] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 33 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:33] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2816] Activating Graph...
+[info] [entity_pool.cpp:134] EntityPool::GetShared: created new shared pool for context 0x3a8f2d30 with capacity 256
+[info] [gxf_executor.cpp:2957] Running Graph...
+[info] [gxf_executor.cpp:2959] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2966] Deactivating Graph...
+[info] [gxf_executor.cpp:2975] Graph execution finished.
+[info] [gxf_executor.cpp:589] Destroying context
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+Input from: /var/holoscan/input, whose absolute path: /var/holoscan/input
+Number of times operator median_op whose class is defined in median_operator called: 1
+ClipOperator: in max=0.276, out max=0.914
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+Data type of output: <class 'numpy.ndarray'>, max = np.float64(0.9135251846885316)
+Data type of output post conversion: <class 'numpy.ndarray'>, max = np.uint8(232)
+2026-12-08 06:43:48 [INFO] Application exited with 0.

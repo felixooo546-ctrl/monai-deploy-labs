@@ -1,0 +1,27 @@
+2026-12-08 07:10:54 [INFO] Launching application python3 /opt/holoscan/app/mednist_classifier_monaideploy.py ...
+/home/holoscan/.local/lib/python3.12/site-packages/holoscan/core/__init__.py:111: RuntimeWarning: Current stack size (8.0 MB) is below the recommended minimum (32.0 MB). This may cause segmentation faults or crashes. Consider increasing the stack size with 'ulimit -s 32768', or if using Docker, launch the container with '--ulimit stack=33554432'.
+  warnings.warn(
+[warning] [application.cpp:548] Current stack size limit (8388608 bytes / 8192 KB) is below the recommended minimum (33554432 bytes / 32768 KB). Consider increasing it with 'ulimit -s 32768'. For Docker, use '--ulimit stack=33554432'
+[info] [fragment.cpp:1116] Loading extensions from configs...
+[info] [gxf_executor.cpp:433] Creating context
+[2026-12-08 07:11:00,600] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['/opt/holoscan/app/mednist_classifier_monaideploy.py'])
+[2026-12-08 07:11:00,609] [INFO] (root) - AppContext object: AppContext(input_path=/var/holoscan/input, output_path=/var/holoscan/output, model_path=/opt/holoscan/models, workdir=/var/holoscan), triton_server_netloc=
+[warning] [gxf_cuda.cpp:45] CUDA Runtime call cudaGetDeviceCount(&gpu_count) in line 45 of file /workspace/holoscan-sdk/src/core/gxf/gxf_cuda.cpp failed with 'CUDA driver version is insufficient for CUDA runtime version' (35).
+[warning] [gxf_cuda.cpp:45] Initializing CudaObjectHandler with support for CPU data only
+[info] [gxf_executor.cpp:2459] Activating Graph...
+[info] [gxf_executor.cpp:2600] Running Graph...
+[info] [gxf_executor.cpp:2602] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 3 entities
+/home/holoscan/.local/lib/python3.12/site-packages/monai/data/meta_tensor.py:156: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/utils/tensor_numpy.cpp:208.)
+  return torch.as_tensor(x, *args, **_kwargs).as_subclass(cls)
+/home/holoscan/.local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+[2026-12-08 07:11:02,735] [INFO] (root) - Finished writing DICOM instance to file /var/holoscan/output/1.2.826.0.1.3680043.8.498.81759230095995564415924144144265774207.dcm
+[2026-12-08 07:11:02,735] [INFO] (monai.deploy.operators.dicom_text_sr_writer_operator.DICOMTextSRWriterOperator) - DICOM SOP instance saved in /var/holoscan/output/1.2.826.0.1.3680043.8.498.81759230095995564415924144144265774207.dcm
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2609] Deactivating Graph...
+[info] [gxf_executor.cpp:2618] Graph execution finished.
+[info] [gxf_executor.cpp:468] Destroying context
+AbdomenCT
+2026-12-08 07:11:03 [INFO] Application exited with 0.

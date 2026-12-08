@@ -1,0 +1,18 @@
+{
+  "image": "AbdomenCT_007000.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.9982,
+  "probabilities": {
+    "AbdomenCT": 0.9982,
+    "BreastMRI": 0.0006,
+    "CXR": 0.0002,
+    "ChestCT": 0.0002,
+    "Hand": 0.0004,
+    "HeadCT": 0.0004
+  },
+  "model_version": "1.0",
+  "device": "cpu",
+  "inference_time_ms": 354.4,
+  "review_threshold": 0.999,
+  "review_required": true
+}
